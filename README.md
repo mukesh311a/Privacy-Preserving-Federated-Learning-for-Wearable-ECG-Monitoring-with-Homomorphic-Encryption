@@ -1,19 +1,5 @@
-# HE-FL-IoT
-
-
-
-> Mukesh Mann and Rakesh P. Badoni. *Privacy-Preserving Federated Learning for Wearable ECG Monitoring with Homomorphic Encryption and Distributed Differential Privacy.* Submitted to Future Generation Computer Systems, 2026.
-
 HE-FL-IoT is a federated learning protocol for ECG monitoring on wearable and other IoT devices. Each participating device trains locally, keeps its update on a coordinate set shared by all devices in the round (with error feedback), clips it, adds its share of the Gaussian noise, and encrypts the result with the CKKS scheme. An aggregation server adds the ciphertexts without decrypting them, and a separate key holder decrypts only the noisy sum, which carries exactly the noise of central differential privacy. After training, the classifier head is retrained on public ECG data at no additional privacy cost.
 
-The repository contains:
-
-- the protocol and the experiments (`hefl/` and the scripts in the root folder),
-- the log of every run reported in the article, with the final model parameters (`results/`),
-- the scripts that regenerate every results table and figure from these logs (`make_tables.py`, `make_figures.py`),
-- the TikZ sources of the two diagrams (`diagrams/`).
-
-The tables and figures can be rebuilt from the logs without any training. Instructions for installation, data download, and rerunning the experiments are in [USAGE.md](USAGE.md).
 
 ## Repository layout
 
