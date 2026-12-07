@@ -1,0 +1,182 @@
+[
+ {
+  "dataset": "mitbih",
+  "eps": 1.0,
+  "sigma": 40.45385368856023,
+  "method": "Central DP-FedAvg",
+  "per_round_coord_std": 0.5516434593894576,
+  "accumulated_coord_std": 5.516434593894576,
+  "noise_to_signal_round": 167.7657313151748
+ },
+ {
+  "dataset": "mitbih",
+  "eps": 1.0,
+  "sigma": 40.45385368856023,
+  "method": "HE-FL-IoT",
+  "per_round_coord_std": 0.5516434593894576,
+  "accumulated_coord_std": 2.758217296947288,
+  "noise_to_signal_round": 83.8828656575874
+ },
+ {
+  "dataset": "mitbih",
+  "eps": 2.0,
+  "sigma": 21.491103258390837,
+  "method": "Central DP-FedAvg",
+  "per_round_coord_std": 0.29306049897805686,
+  "accumulated_coord_std": 2.9306049897805684,
+  "noise_to_signal_round": 89.12551774847226
+ },
+ {
+  "dataset": "mitbih",
+  "eps": 2.0,
+  "sigma": 21.491103258390837,
+  "method": "HE-FL-IoT",
+  "per_round_coord_std": 0.29306049897805686,
+  "accumulated_coord_std": 1.4653024948902842,
+  "noise_to_signal_round": 44.56275887423613
+ },
+ {
+  "dataset": "mitbih",
+  "eps": 4.0,
+  "sigma": 11.575687158785424,
+  "method": "Central DP-FedAvg",
+  "per_round_coord_std": 0.15785027943798305,
+  "accumulated_coord_std": 1.5785027943798304,
+  "noise_to_signal_round": 48.005404790853966
+ },
+ {
+  "dataset": "mitbih",
+  "eps": 4.0,
+  "sigma": 11.575687158785424,
+  "method": "HE-FL-IoT",
+  "per_round_coord_std": 0.15785027943798305,
+  "accumulated_coord_std": 0.7892513971899152,
+  "noise_to_signal_round": 24.002702395426983
+ },
+ {
+  "dataset": "mitbih",
+  "eps": 8.0,
+  "sigma": 6.376701852206225,
+  "method": "Central DP-FedAvg",
+  "per_round_coord_std": 0.08695502525735761,
+  "accumulated_coord_std": 0.8695502525735761,
+  "noise_to_signal_round": 26.444750056450843
+ },
+ {
+  "dataset": "mitbih",
+  "eps": 8.0,
+  "sigma": 6.376701852206225,
+  "method": "HE-FL-IoT",
+  "per_round_coord_std": 0.08695502525735761,
+  "accumulated_coord_std": 0.43477512628678805,
+  "noise_to_signal_round": 13.222375028225422
+ },
+ {
+  "dataset": "mitbih",
+  "eps": 16.0,
+  "sigma": 3.6248066137562995,
+  "method": "Central DP-FedAvg",
+  "per_round_coord_std": 0.049429181096676815,
+  "accumulated_coord_std": 0.49429181096676816,
+  "noise_to_signal_round": 15.032395605980923
+ },
+ {
+  "dataset": "mitbih",
+  "eps": 16.0,
+  "sigma": 3.6248066137562995,
+  "method": "HE-FL-IoT",
+  "per_round_coord_std": 0.049429181096676815,
+  "accumulated_coord_std": 0.24714590548338408,
+  "noise_to_signal_round": 7.516197802990462
+ },
+ {
+  "dataset": "ptbxl",
+  "eps": 1.0,
+  "sigma": 7.144804955759719,
+  "method": "Central DP-FedAvg",
+  "per_round_coord_std": 0.0302745972701683,
+  "accumulated_coord_std": 0.5243714065061754,
+  "noise_to_signal_round": 65.64283924393412
+ },
+ {
+  "dataset": "ptbxl",
+  "eps": 1.0,
+  "sigma": 7.144804955759719,
+  "method": "HE-FL-IoT",
+  "per_round_coord_std": 0.0302745972701683,
+  "accumulated_coord_std": 0.3707865774008443,
+  "noise_to_signal_round": 46.416003107123466
+ },
+ {
+  "dataset": "ptbxl",
+  "eps": 2.0,
+  "sigma": 3.8852872391693376,
+  "method": "Central DP-FedAvg",
+  "per_round_coord_std": 0.016463081521903972,
+  "accumulated_coord_std": 0.28514893645086037,
+  "noise_to_signal_round": 35.696045901393326
+ },
+ {
+  "dataset": "ptbxl",
+  "eps": 2.0,
+  "sigma": 3.8852872391693376,
+  "method": "HE-FL-IoT",
+  "per_round_coord_std": 0.016463081521903972,
+  "accumulated_coord_std": 0.20163074661253527,
+  "noise_to_signal_round": 25.240647670860778
+ },
+ {
+  "dataset": "ptbxl",
+  "eps": 4.0,
+  "sigma": 2.2092366685718847,
+  "method": "Central DP-FedAvg",
+  "per_round_coord_std": 0.00936117232445714,
+  "accumulated_coord_std": 0.16214026084367414,
+  "noise_to_signal_round": 20.297344488034174
+ },
+ {
+  "dataset": "ptbxl",
+  "eps": 4.0,
+  "sigma": 2.2092366685718847,
+  "method": "HE-FL-IoT",
+  "per_round_coord_std": 0.00936117232445714,
+  "accumulated_coord_std": 0.11465047794591761,
+  "noise_to_signal_round": 14.352237283977757
+ },
+ {
+  "dataset": "ptbxl",
+  "eps": 8.0,
+  "sigma": 1.3605716851458056,
+  "method": "Central DP-FedAvg",
+  "per_round_coord_std": 0.005765134259092397,
+  "accumulated_coord_std": 0.09985505449203988,
+  "noise_to_signal_round": 12.500241638629586
+ },
+ {
+  "dataset": "ptbxl",
+  "eps": 8.0,
+  "sigma": 1.3605716851458056,
+  "method": "HE-FL-IoT",
+  "per_round_coord_std": 0.005765134259092397,
+  "accumulated_coord_std": 0.07060818616707361,
+  "noise_to_signal_round": 8.838911622672395
+ },
+ {
+  "dataset": "ptbxl",
+  "eps": 16.0,
+  "sigma": 0.9220903539616303,
+  "method": "Central DP-FedAvg",
+  "per_round_coord_std": 0.00390716251678657,
+  "accumulated_coord_std": 0.06767403992503025,
+  "noise_to_signal_round": 8.471697862751453
+ },
+ {
+  "dataset": "ptbxl",
+  "eps": 16.0,
+  "sigma": 0.9220903539616303,
+  "method": "HE-FL-IoT",
+  "per_round_coord_std": 0.00390716251678657,
+  "accumulated_coord_std": 0.047852772541278045,
+  "noise_to_signal_round": 5.990331296591796
+ }
+]

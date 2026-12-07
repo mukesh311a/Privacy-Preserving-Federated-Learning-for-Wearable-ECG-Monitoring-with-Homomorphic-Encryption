@@ -1,0 +1,56 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,shapes.misc,arrows.meta,positioning,fit,calc,backgrounds,decorations.pathreplacing,matrix}
+\begin{document}
+\definecolor{fdev}{HTML}{009E73}
+\definecolor{fsrv}{HTML}{0072B2}
+\definecolor{fkey}{HTML}{D55E00}
+\definecolor{fcal}{HTML}{CC79A7}
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >={Stealth[length=2.2mm]},
+  pstep/.style={draw=black!70, rounded corners=2pt, fill=white, align=center, text width=3.7cm, minimum height=0.85cm, inner sep=2pt},
+  op/.style={draw=black!70, rounded corners=2pt, align=center, text width=3.5cm, minimum height=1.0cm, inner sep=3pt},
+  region/.style={rounded corners=4pt, inner sep=6pt, dashed},
+  lab/.style={font=\footnotesize\bfseries, align=center},
+  msg/.style={font=\scriptsize, align=center, inner sep=1.5pt}
+]
+\node[pstep] (d1) at (0, 0) {ECG data $\mathcal{D}_k$};
+\node[pstep] (d2) at (0, -1.15) {\textsc{LocalTrain}: class-weighted\\SGD from $w_{t-1}$, giving $u_k^t$};
+\node[pstep] (d3) at (0, -2.30) {\textsc{SelectShared}: $u_k^t + e_k^{t-1}$\\restricted to the shared set $I_t$};
+\node[pstep] (d4) at (0, -3.45) {\textsc{ClipToNorm}: $\lVert \tilde{u}_k^t \rVert_2 \le C$,\\residual kept in memory $e_k^t$};
+\node[pstep] (d5) at (0, -4.60) {\textsc{NoiseShare}: add $z_k^t \sim$\\$\mathcal{N}(0, \sigma^2 C^2 / |S_t| \cdot \mathbf{I}_m)$};
+\node[pstep, fill=fdev!14] (d6) at (0, -5.75) {\textsc{CKKSEncrypt} under $pk$:\\$\lceil m/n_s \rceil$ ciphertexts $\mathrm{ct}_k^t$};
+\foreach \a/\b in {d1/d2, d2/d3, d3/d4, d4/d5, d5/d6} \draw[->, black!70] (\a) -- (\b);
+
+\node[op, fill=fsrv!12] (seed) at (6.7, -1.15) {\textsc{SampleDevices}, \textsc{SharedIndices}};
+\node[op, fill=fsrv!12] (upd) at (6.7, -3.45) {\textsc{GlobalUpdate}:\\$\bar{u}_t = \mathrm{Scatter}(s^t, I_t)/\bar{K}$\\$w_t = w_{t-1} + \beta v_{t-1} + \bar{u}_t$};
+\node[op, fill=fsrv!12] (agg) at (6.7, -5.75) {\textsc{Aggregate}:\\$\mathrm{ct}^t = \bigoplus_{k \in S_t} \mathrm{ct}_k^t$};
+
+\node[op, fill=fkey!12] (dec) at (12.7, -5.75) {\textsc{DecryptAggregate} with $sk$:\\$s^t = \sum_{k} (\tilde{u}_k^t + z_k^t) + \xi^t$,\\rounded to $10^{-6}$};
+
+\node[op, fill=white] (pub) at (12.7, 0.15) {Public ECG data $\mathcal{D}_{\mathrm{pub}}$ (SVDB)};
+\node[op, fill=fcal!14] (cal) at (12.7, -1.15) {\textsc{Calibrate}: freeze $\phi$,\\retrain head $h$};
+\node[op, fill=white] (out) at (12.7, -2.50) {Deployed model $(\phi, h^\star)$\\with the same $(\varepsilon, \delta)$};
+
+\begin{scope}[on background layer]
+  \node[region, fill=fdev!6, draw=fdev, fit=(d1)(d6), label={[lab, text=fdev!75!black]above:Patient device $k \in S_t$}] {};
+  \node[region, fill=fsrv!5, draw=fsrv, fit=(seed)(agg), label={[lab, text=fsrv!75!black]above:Aggregation server}, label={[msg, text=fsrv!75!black]below:sees no individual update in plaintext}] {};
+  \node[region, fill=fkey!5, draw=fkey, fit=(dec), label={[lab, text=fkey!75!black, align=center]below:Key holder\\[-1pt]{\normalfont\scriptsize sees the noisy aggregate only}}] {};
+  \node[region, fill=fcal!5, draw=fcal, fit=(pub)(out), label={[lab, text=fcal!75!black]above:Calibration after round $T$}] {};
+\end{scope}
+
+\draw[->, very thick, fdev] (d6.east) -- node[msg, above, text=fdev!75!black] {encrypted $\mathrm{ct}_k^t$} (agg.west);
+\draw[->, very thick, fsrv] (agg.east) -- node[msg, above, text=fsrv!75!black] {aggregate $\mathrm{ct}^t$} (dec.west);
+\draw[->, very thick, fkey] (dec.north) |- node[msg, pos=0.3, left, text=fkey!75!black] {noisy sum $s^t$\\with full DP noise} (upd.east);
+\draw[->, thick, fsrv] (upd.north) -- node[msg, right] {$w_t$} (seed.south);
+\draw[->, thick, dashed, black!65] (seed.west) -- node[msg, above, text=black!70] {broadcast\\$w_{t-1}$, $t$, $|S_t|$} (d2.east);
+\draw[->, thick, fcal] (seed.east) -- node[msg, above, text=fcal!75!black] {$w_T$} (cal.west);
+\draw[->, thick, fcal] (pub) -- (cal);
+\draw[->, thick, fcal] (cal) -- (out);
+
+\end{tikzpicture}
+\end{document}

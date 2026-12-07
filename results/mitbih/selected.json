@@ -1,0 +1,11 @@
+{
+  "lr": 0.2,
+  "local_epochs": 1,
+  "server_momentum": 0.9,
+  "dp_clip_norm": 0.3,
+  "dp_server_momentum": 0.0,
+  "sigma": 6.376701852206225,
+  "compress": 0.25,
+  "compress_server_momentum": 0.0,
+  "prox_mu": 0.01
+}

@@ -1,0 +1,9 @@
+data/
+cache/
+outputs/
+__pycache__/
+*.pyc
+.venv/
+diagrams/*.aux
+diagrams/*.log
+diagrams/*.pdf

@@ -1,0 +1,50 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,shapes.misc,arrows.meta,positioning,fit,calc,backgrounds,decorations.pathreplacing,matrix}
+\begin{document}
+\definecolor{fdev}{HTML}{009E73}
+\definecolor{fsrv}{HTML}{0072B2}
+\definecolor{fkey}{HTML}{D55E00}
+\providecommand{\circled}[1]{\tikz[baseline=(c.base)]\node[circle, draw, solid, thin, inner sep=0.7pt, font=\tiny\bfseries](c){#1};}
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >={Stealth[length=2.2mm]},
+  head/.style={draw=black!70, rounded corners=2pt, align=center, text width=3.6cm, minimum height=0.8cm, font=\footnotesize\bfseries},
+  act/.style={draw=black!70, rounded corners=2pt, align=center, text width=3.6cm, minimum height=0.75cm, inner sep=2pt},
+  msg/.style={font=\scriptsize, align=center, inner sep=1.5pt, fill=white},
+  holds/.style={font=\scriptsize, align=center, text width=4.6cm, anchor=north, text=black!75}
+]
+\def\xd{0}
+\def\xs{6.2}
+\def\xk{12.4}
+\node[head, fill=fdev!14] at (\xd, 0) {Device $k \in S_t$};
+\node[head, fill=fsrv!12] at (\xs, 0) {Aggregation server};
+\node[head, fill=fkey!12] at (\xk, 0) {Key holder};
+\begin{scope}[on background layer]
+  \foreach \x/\c in {\xd/fdev, \xs/fsrv, \xk/fkey} \draw[\c, dashed, thick] (\x, -0.45) -- (\x, -8.7);
+\end{scope}
+
+\node[act, fill=fsrv!6] (s1) at (\xs, -1.0) {\textsc{SampleDevices},\\\textsc{SharedIndices}};
+\draw[->, thick, dashed, black!65] (s1.west) -- node[msg, above] {\circled{1}\; $w_{t-1}$, $t$, $|S_t|$} (\xd, -1.0);
+
+\node[act, fill=fdev!6, text width=3.8cm] (d1) at (\xd, -2.45) {\textsc{LocalTrain}, \textsc{SelectShared},\\\textsc{ClipToNorm}, \textsc{NoiseShare},\\\textsc{CKKSEncrypt}};
+\draw[->, very thick, fdev] (\xd, -3.6) -- node[msg, above, pos=0.55] {\circled{2}\; $\mathrm{ct}_k^t$, encrypted} (\xs, -3.6);
+
+\node[act, fill=fsrv!6] (s2) at (\xs, -4.45) {\textsc{Aggregate}:\\$\mathrm{ct}^t = \bigoplus_{k \in S_t} \mathrm{ct}_k^t$};
+\draw[->, very thick, fsrv] (s2.east) -- node[msg, above] {\circled{3}\; $\mathrm{ct}^t$, encrypted} (\xk, -4.45);
+
+\node[act, fill=fkey!6] (k1) at (\xk, -5.6) {\textsc{DecryptAggregate}:\\$s^t$, rounded to $10^{-6}$};
+\draw[->, very thick, fkey] (k1.west |- 0, -6.65) -- node[msg, above] {\circled{4}\; $s^t$, noisy aggregate} (\xs, -6.65);
+\draw[very thick, fkey] (\xk, -6.65) -- (k1.west |- 0, -6.65);
+
+\node[act, fill=fsrv!6] (s3) at (\xs, -7.6) {\textsc{GlobalUpdate}:\\$w_t = w_{t-1} + v_t$};
+\draw[->, thick, dashed, black!65] (s3.west) -- node[msg, above] {\circled{5}\; $w_t$ for round $t+1$} (\xd, -7.6);
+
+\node[holds] at (\xd, -9.0) {\textbf{Holds in plaintext:} $\mathcal{D}_k$, $u_k^t$, $\tilde{u}_k^t$, $z_k^t$, $e_k^t$, and the global models};
+\node[holds] at (\xs, -9.0) {\textbf{Holds in plaintext:} $s^t$ and $w_t$, both protected by the full DP noise; $\mathrm{ct}_k^t$ and $\mathrm{ct}^t$ stay encrypted};
+\node[holds] at (\xk, -9.0) {\textbf{Holds in plaintext:} the noisy sum $s^t$, protected by the full DP noise};
+\end{tikzpicture}
+\end{document}
