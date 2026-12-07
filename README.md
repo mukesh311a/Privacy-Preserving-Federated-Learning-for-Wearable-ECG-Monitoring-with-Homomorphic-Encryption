@@ -1,6 +1,3 @@
-HE-FL-IoT is a federated learning protocol for ECG monitoring on wearable and other IoT devices. Each participating device trains locally, keeps its update on a coordinate set shared by all devices in the round (with error feedback), clips it, adds its share of the Gaussian noise, and encrypts the result with the CKKS scheme. An aggregation server adds the ciphertexts without decrypting them, and a separate key holder decrypts only the noisy sum, which carries exactly the noise of central differential privacy. After training, the classifier head is retrained on public ECG data at no additional privacy cost.
-
-
 ## Repository layout
 
 ```
